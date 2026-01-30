@@ -22,6 +22,7 @@ class CreateNoteTool extends Tool
         ]);
 
         $note = Note::create([
+            'user_id' => $request->user()?->id,
             'title' => $validated['title'],
             'body' => $validated['body'] ?? null,
         ]);
